@@ -34,6 +34,9 @@ function checkJoke(text: string): void {
   if (text.includes('\n')) {
     throw new Error('office joke: the entry must be one line');
   }
+  if (text !== text.trim()) {
+    throw new Error('office joke: no leading or trailing spaces allowed');
+  }
   if (text.length > MAX_CHARS) {
     throw new Error(
       `office joke: ${text.length} characters, over the ${MAX_CHARS} cap`,
